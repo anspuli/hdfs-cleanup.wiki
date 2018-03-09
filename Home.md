@@ -1,11 +1,11 @@
 # Table of Contents
-  * [About](#About)
+  * [About](##About)
   * [Command Line Options](#commandLineOptions)
   * [How to Use](#HowToUse)
   * [Sample XML Config file](#SampleXML)
-  * [Sample XML Config file to cleanup /user/<username>/.staging directory](#SampleXML)
+  * [Sample XML Config file to cleanup "/user/<username>/.staging" directory](#SampleUserStagingXML)
   
-## About
+# About
 1. The hdfs-cleanup tool can be used to cleanup HDFS directories based on retentions.
 2. The tool support both non-kerberized and kerberized ( security enabled ) HDFS clusters.
 3. For kerberized HDFS clusters, a headless keytab is needed to run the tool.
@@ -85,6 +85,38 @@ hadoop jar hdfscleanup-0.0.1-SNAPSHOT-job.jar -config ~/hdfscleanupconfig.xml -d
 ```
 3. If the cluster is Kerberized, use this command instead
 ```
+
 hadoop jar hdfscleanup-0.0.1-SNAPSHOT.jar org.apache.tools.hdfscleanup.HdfsCleanup --config ~tmpcleanupconfig.xml --user user@GRID.LINKEDIN.COM --keytab /export/home/user/user.headless.keytab --dryrun
 ```
 
+##Sample XML Config file to cleanup "/user/<username>/.staging
+
+```
+<properties>
+  <settings>
+    <dirPath>
+<!-- The directory to cleanup -->
+        <path>/usr/</path>
+<!-- Directory look up level. Setting lookupLevel to 2 will look for files/directories under /user/<username>/.
+     Setting it to 3 will look for files/directories further under /user/<username>/<dir>/ . The default value is 1 -->
+        <lookupLevel>3</lookupLevel>
+<!-- The default FILE retention in hours. This is a mandatory field-->
+        <defaultFileRetention>
+            <retention>168</retention>
+        </defaultFileRetention>
+<!-- The default Directory retention in hours. This is a mandatory field -->
+        <defaultDirRetention>
+            <retention>168</retention>
+        </defaultDirRetention>
+<!-- Retention for empty FILES in hours. This is a mandatory field -->
+        <fileRetentionIfEmpty>
+            <retention>168</retention>
+        </fileRetentionIfEmpty>
+<!-- Retention for empty Directories in hours. This is a mandatory field -->
+        <dirRetentionIfEmpty>
+            <retention>168</retention>
+        </dirRetentionIfEmpty>
+    </dirPath>
+
+  </settings>
+</properties>```
