@@ -3,6 +3,7 @@
   * [Command Line Options](#commandLineOptions)
   * [How to Use](#HowToUse)
   * [Sample XML Config file](#SampleXML)
+  * [Sample XML Config file to cleanup /user/<username>/.staging directory](#SampleXML)
   
 ## About
 1. The hdfs-cleanup tool can be used to cleanup HDFS directories based on retentions.
